@@ -1,0 +1,61 @@
+{
+  "name": "ring-developer-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Amazon Ring developer integration — provides AI-powered tools for building Ring applications",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ring-developer-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "docker:build": "docker build -t ring-developer-mcp .",
+    "docker:run": "docker run -i --rm ring-developer-mcp",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js,json,md}": "prettier --write"
+  },
+  "keywords": [
+    "ring",
+    "amazon",
+    "mcp",
+    "model-context-protocol",
+    "developer-tools",
+    "iot",
+    "smart-home"
+  ],
+  "license": "MIT",
+  "author": "Ben McCain",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benjmac/ring-developer-mcp"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.21.1",
+    "@types/node": "^20.17.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.3.2",
+    "prettier": "^3.8.1",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  }
+}

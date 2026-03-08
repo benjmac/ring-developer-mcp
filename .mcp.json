@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ring-developer": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ring-developer-mcp"]
+    }
+  }
+}
